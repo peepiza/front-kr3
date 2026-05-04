@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#4CAF50">
+    <link rel="apple-touch-icon" href="/icons/icon-152x152.png">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Заметки">
+    <link rel="icon" href="icons/favicon.ico" sizes="16x16" type="image/x-icon">
+    
+    <title>Заметки | WebSocket + Push</title>
+    <link rel="stylesheet" href="https://unpkg.com/chota@latest">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            margin: -20px -20px 20px -20px;
+            padding: 20px 20px 15px 20px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .notification-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .btn-push {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-success {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-success:hover { background: #45a049; }
+        .btn-danger:hover { background: #d32f2f; }
+        
+        .websocket-status {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 10px;
+            background: #333;
+            color: white;
+        }
+        
+        .websocket-status.connected { background: #4CAF50; }
+        .websocket-status.disconnected { background: #f44336; }
+        
+        .floating-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status.online { background: #4CAF50; color: white; }
+        .status.offline { background: #ff9800; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>А вот и «Заметки» – наше первое<br>оффлайн-приложение</h1>
+        <nav>
+            <div class="tabs is-center">
+                <button id="home-btn" class="tab active">Главная</button>
+                <button id="about-btn" class="tab">ℹО приложении</button>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Кнопки управления уведомлениями -->
+    <div class="notification-buttons">
+        <button id="enable-push" class="btn-push btn-success">Включить уведомления</button>
+        <button id="disable-push" class="btn-push btn-danger" style="display:none;">Отключить уведомления</button>
+    </div>
+    
+    <main id="app-content" style="margin-top: 1rem;">
+        <div style="text-align: center; padding: 40px;">
+            <div class="spinner"></div>
+            <p>Загрузка...</p>
+        </div>
+    </main>
+    
+    <div id="network-status" class="status online">Онлайн</div>
+    
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
