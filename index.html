@@ -6,7 +6,7 @@
     
     <link rel="manifest" href="/manifest.json">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#4CAF50">
+    <meta name="theme-color" content="#1565C0">
     <link rel="apple-touch-icon" href="/icons/icon-152x152.png">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Заметки">
@@ -22,16 +22,17 @@
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
-            background-color: #f5f5f5;
+            background: linear-gradient(180deg, #E3F2FD 0%, #BBDEFB 100%);
             min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
         
         header {
-            background: linear-gradient(135deg, #4CAF50, #45a049);
+            background: linear-gradient(135deg, #0D47A1, #1565C0, #1976D2);
             margin: -20px -20px 20px -20px;
             padding: 20px 20px 15px 20px;
             border-radius: 0 0 20px 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 20px rgba(13, 71, 161, 0.3);
         }
         
         header h1 {
@@ -39,6 +40,7 @@
             font-size: 1.5rem;
             margin-bottom: 15px;
             text-align: center;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
         
         .tabs {
@@ -50,19 +52,27 @@
         .tab {
             flex: 1;
             padding: 10px 20px;
-            background: rgba(255,255,255,0.2);
-            border: none;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
             border-radius: 25px;
             color: white;
             font-size: 16px;
             cursor: pointer;
             transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .tab:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-1px);
         }
         
         .tab.active {
             background: white;
-            color: #4CAF50;
+            color: #1565C0;
             font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            border: 1px solid white;
         }
         
         .notification-buttons {
@@ -79,46 +89,65 @@
             cursor: pointer;
             font-weight: bold;
             transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .btn-push:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
         
         .btn-success {
-            background: #4CAF50;
+            background: linear-gradient(135deg, #1565C0, #1976D2);
             color: white;
+        }
+        
+        .btn-success:hover { 
+            background: linear-gradient(135deg, #0D47A1, #1565C0); 
         }
         
         .btn-danger {
-            background: #f44336;
+            background: linear-gradient(135deg, #546E7A, #607D8B);
             color: white;
         }
         
-        .btn-success:hover { background: #45a049; }
-        .btn-danger:hover { background: #d32f2f; }
+        .btn-danger:hover { 
+            background: linear-gradient(135deg, #37474F, #455A64); 
+        }
         
         .websocket-status {
             position: fixed;
             bottom: 20px;
             left: 20px;
-            padding: 5px 10px;
-            border-radius: 15px;
-            font-size: 10px;
-            background: #333;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            background: rgba(13, 71, 161, 0.9);
             color: white;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
         
-        .websocket-status.connected { background: #4CAF50; }
-        .websocket-status.disconnected { background: #f44336; }
+        .websocket-status.connected { 
+            background: rgba(21, 101, 192, 0.9); 
+        }
+        
+        .websocket-status.disconnected { 
+            background: rgba(84, 110, 122, 0.9); 
+        }
         
         .floating-notification {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: #4CAF50;
+            background: linear-gradient(135deg, #1565C0, #42A5F5);
             color: white;
             padding: 12px 20px;
-            border-radius: 8px;
+            border-radius: 12px;
             z-index: 1000;
             animation: slideIn 0.3s ease;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px rgba(21, 101, 192, 0.4);
+            backdrop-filter: blur(10px);
         }
         
         @keyframes slideIn {
@@ -140,15 +169,65 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
         
-        .status.online { background: #4CAF50; color: white; }
-        .status.offline { background: #ff9800; color: white; }
+        .status.online { 
+            background: rgba(21, 101, 192, 0.9);
+            color: white; 
+        }
+        
+        .status.offline { 
+            background: rgba(179, 0, 255, 0.9);
+            color: white; 
+        }
+
+        /* Дополнительные стили для контента */
+        #app-content {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 15px rgba(13, 71, 161, 0.1);
+        }
+
+        /* Стили для форм */
+        input, textarea, select {
+            border: 2px solid #BBDEFB;
+            border-radius: 10px;
+            padding: 10px;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #1565C0;
+            box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.1);
+            outline: none;
+        }
+
+        button {
+            transition: all 0.3s !important;
+        }
+
+        /* Стили для списка заметок */
+        .note-item {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            border: 1px solid #90CAF9;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .note-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.2);
+        }
     </style>
 </head>
 <body>
     <header>
-        <h1>А вот и «Заметки» – наше первое<br>оффлайн-приложение</h1>
+        <h1>Заметки<br><span style="font-size: 0.7em; opacity: 0.9;">оффлайн-приложение</span></h1>
         <nav>
             <div class="tabs is-center">
                 <button id="home-btn" class="tab active">Главная</button>
@@ -172,7 +251,7 @@
     
     <div id="network-status" class="status online">Онлайн</div>
     
-    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

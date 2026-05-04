@@ -7,8 +7,8 @@ const cors = require('cors');
 const path = require('path');
 
 const vapidKeys = {
-    publicKey: 'BHR97sEUtXOrh8NiiURjtblACAQCGM1FVKlCunU7niBYA0PhR9YTrwUVeDHr5XAbdXaK9UegBcAoMdp1ZgSnWW4',
-    privateKey: '9v7EA1bkjoEGjZBo2gTPO6aiKlnBgS9mCOJf_k5Jaxk'
+    publicKey: 'BAvT7v2-MAS-YM9BYtchEsLWk3G22fRrUBMfZeKwCluweTRmn6fcmGFq155lOxehdOt90Nz_iY1jj9j4bt37gBA',
+    privateKey: 'sU7HYE5l-cUIO4TfoH7uinkYY77MRv-QiQ3CX3eicsA'
 };
 
 webpush.setVapidDetails(

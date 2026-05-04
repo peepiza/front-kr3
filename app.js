@@ -3,19 +3,19 @@ const socket = io('http://localhost:3001');
 
 // Отслеживание статуса WebSocket
 socket.on('connect', () => {
-    console.log('✅ WebSocket подключён:', socket.id);
+    console.log('WebSocket подключён:', socket.id);
     showWebSocketStatus(true);
 });
 
 socket.on('disconnect', () => {
-    console.log('❌ WebSocket отключён');
+    console.log('WebSocket отключён');
     showWebSocketStatus(false);
 });
 
 // Получение события от других клиентов
 socket.on('taskAdded', (task) => {
-    console.log('📨 Получена задача от другого клиента:', task);
-    showFloatingNotification(`📝 Новая задача: ${task.text}`);
+    console.log('Получена задача от другого клиента:', task);
+    showFloatingNotification(`Новая задача: ${task.text}`);
 });
 
 // ============ Вспомогательные функции ============
@@ -28,7 +28,7 @@ function showWebSocketStatus(connected) {
         document.body.appendChild(statusDiv);
     }
     statusDiv.className = `websocket-status ${connected ? 'connected' : 'disconnected'}`;
-    statusDiv.textContent = connected ? '🔌 WebSocket: Connected' : '🔌 WebSocket: Disconnected';
+    statusDiv.textContent = connected ? 'WebSocket: Connected' : 'WebSocket: Disconnected';
 }
 
 function showFloatingNotification(message) {
@@ -52,7 +52,7 @@ function urlBase64ToUint8Array(base64String) {
 }
 
 // ВАШ ПУБЛИЧНЫЙ VAPID КЛЮЧ (замените на сгенерированный)
-const VAPID_PUBLIC_KEY = 'BHR97sEUtXOrh8NiiURjtblACAQCGM1FVKlCunU7niBYA0PhR9YTrwUVeDHr5XAbdXaK9UegBcAoMdp1ZgSnWW4';
+const VAPID_PUBLIC_KEY = 'BAvT7v2-MAS-YM9BYtchEsLWk3G22fRrUBMfZeKwCluweTRmn6fcmGFq155lOxehdOt90Nz_iY1jj9j4bt37gBA';
 
 // ============ Push-уведомления ============
 async function subscribeToPush() {
@@ -75,11 +75,11 @@ async function subscribeToPush() {
         });
         
         if (response.ok) {
-            console.log('✅ Подписка на push отправлена на сервер');
+            console.log('Подписка на push отправлена на сервер');
             return true;
         }
     } catch (err) {
-        console.error('❌ Ошибка подписки на push:', err);
+        console.error('Ошибка подписки на push:', err);
         alert('Ошибка подписки на уведомления: ' + err.message);
         return false;
     }
@@ -100,10 +100,10 @@ async function unsubscribeFromPush() {
             });
             
             await subscription.unsubscribe();
-            console.log('✅ Отписка от push выполнена');
+            console.log('Отписка от push выполнена');
         }
     } catch (err) {
-        console.error('❌ Ошибка отписки:', err);
+        console.error('Ошибка отписки:', err);
     }
 }
 
@@ -155,7 +155,7 @@ function initNotes() {
     function loadNotes() {
         const notes = JSON.parse(localStorage.getItem('notes') || '[]');
         if (notes.length === 0) {
-            list.innerHTML = '<li style="text-align:center;color:#888;padding:20px;">📭 Нет заметок</li>';
+            list.innerHTML = '<li style="text-align:center;color:#888;padding:20px;">Нет заметок</li>';
             if (statsDiv) statsDiv.innerHTML = 'Всего заметок: 0';
         } else {
             list.innerHTML = notes.map((note, index) => {
@@ -163,8 +163,8 @@ function initNotes() {
                 if (note.reminder) {
                     const date = new Date(note.reminder);
                     const isExpired = note.reminder < Date.now();
-                    reminderInfo = `<br><small style="color: ${isExpired ? '#999' : '#ff9800'};">
-                        ⏰ Напоминание: ${date.toLocaleString()}
+                    reminderInfo = `<br><small style="color: ${isExpired ? '#999' : '#bc0acf'};">
+                        Напоминание: ${date.toLocaleString()}
                         ${isExpired ? ' (прошло)' : ''}
                     </small>`;
                 }
@@ -213,7 +213,7 @@ function initNotes() {
         
         // Отправляем событие через WebSocket на сервер
         socket.emit('newTask', { text: text, id: newNote.id, datetime: newNote.datetime });
-        console.log('📤 Отправлено событие newTask:', text);
+        console.log('Отправлено событие newTask:', text);
     }
     
     // Добавление заметки с напоминанием
@@ -235,9 +235,9 @@ function initNotes() {
             text: text,
             reminderTime: reminderTimestamp
         });
-        console.log('⏰ Отправлено напоминание на сервер:', { text, reminderTime: new Date(reminderTimestamp).toLocaleString() });
+        console.log('Отправлено напоминание на сервер:', { text, reminderTime: new Date(reminderTimestamp).toLocaleString() });
         
-        showFloatingNotification(`⏰ Напоминание установлено на ${new Date(reminderTimestamp).toLocaleString()}`);
+        showFloatingNotification(`Напоминание установлено на ${new Date(reminderTimestamp).toLocaleString()}`);
     }
     
     function deleteNote(index) {
@@ -250,7 +250,7 @@ function initNotes() {
         // Сообщаем серверу об удалении напоминания
         if (deletedNote && deletedNote.reminder) {
             socket.emit('deleteReminder', { id: deletedNote.id });
-            console.log('🗑️ Удалено напоминание:', deletedNote.id);
+            console.log('Удалено напоминание:', deletedNote.id);
         }
     }
     
@@ -326,10 +326,10 @@ function updateNetworkStatus() {
     if (statusDiv) {
         if (navigator.onLine) {
             statusDiv.className = 'status online';
-            statusDiv.innerHTML = '✅ Онлайн';
+            statusDiv.innerHTML = 'Онлайн';
         } else {
             statusDiv.className = 'status offline';
-            statusDiv.innerHTML = '📴 Офлайн';
+            statusDiv.innerHTML = 'Офлайн';
         }
     }
 }
@@ -343,7 +343,7 @@ if ('serviceWorker' in navigator) {
     window.addEventListener('load', async () => {
         try {
             const registration = await navigator.serviceWorker.register('/sw.js');
-            console.log('✅ ServiceWorker зарегистрирован');
+            console.log('ServiceWorker зарегистрирован');
             
             const enableBtn = document.getElementById('enable-push');
             const disableBtn = document.getElementById('disable-push');
@@ -383,7 +383,7 @@ if ('serviceWorker' in navigator) {
                 });
             }
         } catch (err) {
-            console.error('❌ Ошибка регистрации ServiceWorker:', err);
+            console.error('Ошибка регистрации ServiceWorker:', err);
         }
     });
 }
